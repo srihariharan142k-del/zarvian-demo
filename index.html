@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zarvian Cravings – Luxury Bakes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #b8860b;
+    --gold-light: #d4a017;
+    --gold-pale: #e8c96d;
+    --cream: #fdf6ee;
+    --warm-white: #faf4ed;
+    --brown-dark: #3b1f0e;
+    --brown-mid: #6b3a1f;
+    --brown-rich: #8b4513;
+    --text-dark: #2c1810;
+    --text-mid: #5c3d2e;
+    --text-light: #9b7b6a;
+    --bg-section: #f5ece0;
+    --bg-dark: #2a1505;
+    --ease-premium: cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    perspective: 1000px; /* Base perspective for 3D elements */
+  }
+
+  /* ── BACKGROUND ORBS (3D DEPTH) ── */
+  .bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    pointer-events: none;
+    animation: floatOrb 10s infinite alternate ease-in-out;
+  }
+  .orb-1 { width: 300px; height: 300px; background: rgba(212,160,23,0.15); top: 10%; left: -100px; }
+  .orb-2 { width: 400px; height: 400px; background: rgba(139,69,19,0.1); top: 40%; right: -150px; animation-delay: -3s; }
+  .orb-3 { width: 350px; height: 350px; background: rgba(212,160,23,0.12); bottom: 10%; left: 20%; animation-delay: -5s; }
+
+  @keyframes floatOrb {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(50px, 50px, 100px) scale(1.2); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(253,246,238,0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(184,134,11,0.15);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    transition: all 0.4s var(--ease-premium);
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 700;
+    color: var(--brown-dark); letter-spacing: 0.02em;
+    position: relative;
+  }
+  .logo-icon { font-size: 1.6rem; text-shadow: 0 4px 10px rgba(184,134,11,0.4); }
+  .logo span { display: block; font-size: 0.55rem; letter-spacing: 0.3em; font-family: 'Lato', sans-serif; font-weight: 700; color: var(--gold); text-transform: uppercase; margin-top: -4px; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-mid); font-size: 0.88rem; font-weight: 400; letter-spacing: 0.04em; transition: color 0.3s; position: relative; }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+    background: var(--gold); transition: width 0.3s var(--ease-premium);
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .btn-order-nav {
+    background: linear-gradient(135deg, var(--gold), var(--brown-rich)); color: #fff; padding: 10px 24px;
+    border: none; border-radius: 30px; font-size: 0.88rem; font-weight: 700;
+    letter-spacing: 0.06em; cursor: pointer; transition: all 0.4s var(--ease-premium); text-decoration: none;
+    box-shadow: 0 4px 15px rgba(184,134,11,0.3);
+  }
+  .btn-order-nav:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 25px rgba(184,134,11,0.5); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f0e0c8 0%, #fdf6ee 40%, #e8d5b8 100%);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 100px 60px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero-text { z-index: 2; transform-style: preserve-3d; }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.25em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 18px;
+    text-shadow: 0 2px 5px rgba(184,134,11,0.2);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 700; line-height: 1.1;
+    color: var(--brown-dark); margin-bottom: 6px;
+    text-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  }
+  .hero h1 em {
+    font-style: italic; background: linear-gradient(to right, var(--gold), var(--brown-rich));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5.5vw, 5rem); display: block;
+    filter: drop-shadow(0px 5px 5px rgba(184,134,11,0.2));
+  }
+  .hero-sub { font-size: 0.95rem; color: var(--text-mid); line-height: 1.75; max-width: 400px; margin: 22px 0 36px; }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--brown-rich)); color: #fff;
+    padding: 14px 30px; border: none; border-radius: 40px;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em;
+    cursor: pointer; transition: all 0.4s var(--ease-premium); text-decoration: none; display: inline-block;
+    box-shadow: 0 8px 20px rgba(184,134,11,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 15px 30px rgba(184,134,11,0.5); }
+  .btn-outline {
+    background: transparent; color: var(--brown-dark);
+    padding: 13px 28px; border: 1.5px solid var(--brown-dark); border-radius: 40px;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em;
+    cursor: pointer; transition: all 0.4s var(--ease-premium); text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+  
+  .hero-img {
+    display: flex; justify-content: center; align-items: flex-end;
+    position: relative; z-index: 2; height: 100%;
+    transform-style: preserve-3d;
+  }
+  .chef-img {
+    width: 100%; max-width: 580px; height: auto; object-fit: contain;
+    position: relative; right: -40px; bottom: -10px; mix-blend-mode: multiply;
+    filter: brightness(1.02) saturate(1.05) drop-shadow(0 35px 45px rgba(0,0,0,0.25));
+    animation: chefFloat 5s ease-in-out infinite;
+    transform: translateZ(50px); /* 3D pop */
+  }
+
+  @keyframes chefFloat {
+    0%, 100% { transform: translateY(0) translateZ(50px); }
+    50% { transform: translateY(-15px) translateZ(50px); }
+  }
+  .hero-img::after {
+    content: ''; position: absolute; width: 520px; height: 520px;
+    border: 2px dashed rgba(212,160,23,0.3); border-radius: 50%;
+    right: 20px; top: 40px; transform: rotate(-18deg) translateZ(-20px);
+    box-shadow: inset 0 0 40px rgba(212,160,23,0.1);
+    animation: spinCircle 30s linear infinite;
+  }
+  @keyframes spinCircle { 100% { transform: rotate(342deg) translateZ(-20px); } }
+
+  .scroll-hint {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: 0.7rem; letter-spacing: 0.2em; color: var(--text-light); z-index: 5;
+    text-transform: uppercase;
+  }
+  .scroll-mouse {
+    width: 22px; height: 36px; border: 2px solid var(--gold);
+    border-radius: 12px; display: flex; justify-content: center; padding-top: 6px;
+    box-shadow: 0 4px 10px rgba(184,134,11,0.2);
+  }
+  .scroll-mouse::before {
+    content: ''; width: 3px; height: 7px; background: var(--gold); border-radius: 2px;
+    animation: scrollAnim 1.6s infinite;
+  }
+  @keyframes scrollAnim { 0%,100%{transform:translateY(0);opacity:1} 60%{transform:translateY(8px);opacity:0} }
+
+  /* ── 3D TILT EFFECT CLASSES ── */
+  .js-tilt {
+    transition: box-shadow 0.4s var(--ease-premium), transform 0.1s linear;
+    will-change: transform;
+    transform-style: preserve-3d;
+  }
+  .js-tilt:hover {
+    z-index: 10;
+  }
+
+  /* ── STORY ── */
+  .story {
+    background: var(--warm-white);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 80px;
+    padding: 120px 80px; position: relative;
+  }
+  .story-img-wrap { position: relative; display: flex; justify-content: center; }
+  .story-img-frame {
+    width: 380px; height: 420px;
+    background: linear-gradient(145deg, #d4a26a, #8b5e3c);
+    border-radius: 40px 100px 40px 100px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    box-shadow: 0 30px 60px rgba(139,69,19,0.2);
+  }
+  .story-img-frame img { width:100%; height:100%; object-fit:cover; transition: transform 0.5s; }
+  .story-img-frame:hover img { transform: scale(1.08) translateZ(20px); }
+  
+  .story-badge {
+    position: absolute; bottom: -20px; right: 20px;
+    width: 100px; height: 100px; border-radius: 50%;
+    background: var(--cream); border: 3px solid var(--gold);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 0.55rem; font-weight: 700; letter-spacing: 0.12em;
+    color: var(--gold); text-transform: uppercase; text-align: center; line-height: 1.4;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    transform: translateZ(40px); /* Popping out */
+  }
+  .story-badge span { font-size: 1.8rem; display: block; margin-bottom: 2px; }
+  
+  .story-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 700; color: var(--brown-dark); line-height: 1.15; margin-bottom: 8px; }
+  .story-text h2 em { font-style: italic; color: var(--gold); font-family: 'Cormorant Garamond', serif; }
+  .story-divider { display: flex; align-items: center; gap: 8px; margin: 16px 0 24px; color: var(--gold); font-size: 1.2rem; }
+  .story-divider::after { content: ''; width: 50px; height: 1px; background: var(--gold); }
+  .story-text p { font-size: 1rem; color: var(--text-mid); line-height: 1.8; margin-bottom: 32px; }
+
+  /* ── PRODUCTS ── */
+  .products {
+    background: var(--bg-section);
+    padding: 120px 60px;
+    text-align: center;
+    position: relative;
+  }
+  .section-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 16px; }
+  .products h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; color: var(--brown-dark); margin-bottom: 8px; }
+  .heart-divider { color: var(--gold); font-size: 1.3rem; margin-bottom: 60px; animation: heartbeat 2s infinite; }
+  @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+  
+  .products-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 30px; margin-bottom: 60px; max-width: 1200px; margin-inline: auto;
+  }
+  .product-card {
+    background: #fff; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    cursor: pointer; border: 1px solid rgba(255,255,255,0.5);
+  }
+  .product-img {
+    height: 220px; background: linear-gradient(145deg, #e8c98a, #c47c3c);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    transform-style: preserve-3d;
+  }
+  .product-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s var(--ease-premium);
+    transform: translateZ(30px) scale(1.05); /* 3D depth inside card */
+  }
+  .product-card:hover .product-img img { transform: translateZ(50px) scale(1.15); }
+  .product-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.4) 100%);
+  }
+  .product-info { padding: 24px; position: relative; z-index: 2; background: #fff; transform: translateZ(20px); }
+  .product-info h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--brown-dark); margin-bottom: 8px; }
+  .product-info .price { font-size: 1.1rem; color: var(--gold); font-weight: 700; background: var(--cream); display: inline-block; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--gold-pale); }
+
+  /* ── CUSTOM ORDERS ── */
+  .custom-orders {
+    background: linear-gradient(135deg, #1f1006 0%, #3a1a0c 60%, #291408 100%);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 80px; padding: 120px 80px;
+    position: relative; overflow: hidden; color: #fff;
+  }
+  .custom-img {
+    height: 500px; border-radius: 40px; display: flex; align-items: center;
+    justify-content: center; position: relative; overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    border: 2px solid rgba(212,160,23,0.2);
+  }
+  .custom-img img { width: 100%; height: 100%; object-fit: cover; }
+  .custom-img::before {
+    content: ''; position: absolute; inset: 0; border-radius: 40px;
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.5); z-index: 1; pointer-events: none;
+  }
+  .custom-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 400; line-height: 1.15; margin-bottom: 12px; }
+  .custom-text h2 em { font-style: italic; color: var(--gold-pale); font-family: 'Cormorant Garamond', serif; }
+  .custom-text p { font-size: 1.05rem; color: rgba(255,255,255,0.7); line-height: 1.8; margin: 20px 0 36px; }
+  .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 50px; }
+  .feature-item { text-align: center; }
+  .feature-icon {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: rgba(212,160,23,0.1); border: 1px solid rgba(212,160,23,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin: 0 auto 12px; transition: all 0.3s;
+    box-shadow: 0 0 15px rgba(212,160,23,0.1);
+  }
+  .feature-item:hover .feature-icon { background: var(--gold); color: #111; transform: scale(1.1) translateY(-5px); box-shadow: 0 10px 25px rgba(212,160,23,0.4); }
+  .feature-item span { font-size: 0.8rem; color: rgba(255,255,255,0.8); font-weight: 600; letter-spacing: 0.05em; line-height: 1.3; display: block; }
+
+  /* ── WHY CHOOSE US ── */
+  .why-us { background: var(--warm-white); padding: 120px 80px; text-align: center; position: relative; }
+  .why-us h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); color: var(--brown-dark); margin-bottom: 70px; }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+  .why-card {
+    padding: 40px 24px; border-radius: 24px;
+    background: linear-gradient(145deg, #ffffff, #fdf6ee);
+    border: 1px solid rgba(184,134,11,0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    transition: all 0.4s var(--ease-premium);
+  }
+  .why-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 25px 50px rgba(184,134,11,0.15); border-color: var(--gold-pale); }
+  .why-icon { font-size: 2.8rem; margin-bottom: 20px; filter: drop-shadow(0 4px 6px rgba(184,134,11,0.2)); }
+  .why-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--brown-dark); margin-bottom: 12px; }
+  .why-card p { font-size: 0.95rem; color: var(--text-light); line-height: 1.7; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--bg-section); padding: 120px 80px; text-align: center; }
+  .testimonials h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); color: var(--brown-dark); margin-bottom: 60px; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 1200px; margin: 0 auto; }
+  .review-card {
+    background: #fff; padding: 40px 30px; border-radius: 24px;
+    text-align: left; position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+  .review-card::before {
+    content: '"'; position: absolute; top: 10px; right: 30px;
+    font-size: 6rem; font-family: 'Playfair Display', serif; color: rgba(212,160,23,0.1); line-height: 1;
+  }
+  .stars { color: var(--gold); font-size: 1.2rem; letter-spacing: 2px; margin-bottom: 20px; }
+  .review-card p { font-size: 1rem; color: var(--text-mid); line-height: 1.8; margin-bottom: 24px; font-style: italic; z-index: 2; position: relative; transform: translateZ(20px); }
+  .reviewer { display: flex; align-items: center; gap: 16px; transform: translateZ(30px); }
+  .reviewer-avatar {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--brown-rich));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 1.2rem;
+    box-shadow: 0 5px 15px rgba(184,134,11,0.3);
+  }
+  .reviewer-info strong { display: block; font-size: 1rem; color: var(--brown-dark); }
+  .reviewer-info span { font-size: 0.85rem; color: var(--text-light); }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--brown-rich) 100%);
+    padding: 100px 80px; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-banner::after {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .cta-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4vw, 3.5rem); color: #fff; margin-bottom: 20px; position: relative; z-index: 2; text-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+  .cta-banner p { color: rgba(255,255,255,0.9); font-size: 1.1rem; margin-bottom: 40px; position: relative; z-index: 2; }
+  .btn-white {
+    background: #fff; color: var(--brown-rich);
+    padding: 18px 45px; border: none; border-radius: 40px;
+    font-size: 1.05rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.4s var(--ease-premium); text-decoration: none; display: inline-block;
+    position: relative; z-index: 2; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+  .btn-white:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 20px 40px rgba(0,0,0,0.3); color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--bg-dark); padding: 80px 80px 30px; color: rgba(255,255,255,0.6); }
+  .footer-grid { display: grid; grid-template-columns: 2.5fr 1fr 1fr 1.5fr; gap: 60px; margin-bottom: 60px; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: #fff; margin-bottom: 18px; }
+  .footer-logo span { display: block; font-size: 0.6rem; letter-spacing: 0.35em; font-family: 'Lato', sans-serif; color: var(--gold); text-transform: uppercase; }
+  footer p { font-size: 0.95rem; line-height: 1.8; max-width: 320px; }
+  .footer-col h4 { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-pale); margin-bottom: 24px; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 12px; }
+  .footer-col a { color: rgba(255,255,255,0.6); font-size: 0.95rem; text-decoration: none; transition: all 0.3s; display: inline-block; }
+  .footer-col a:hover { color: var(--gold); transform: translateX(5px); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
+  .social-links { display: flex; gap: 16px; }
+  .social-btn {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 1rem; text-decoration: none; transition: all 0.3s;
+  }
+  .social-btn:hover { background: var(--gold); border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(184,134,11,0.4); }
+
+  /* ── WHATSAPP ── */
+  .whatsapp-btn {
+    position: fixed; bottom: 30px; right: 30px; z-index: 200;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25d366; display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; text-decoration: none; color: white;
+    box-shadow: 0 8px 25px rgba(37,211,102,0.5);
+    animation: pulse 2s infinite; transition: transform 0.3s;
+  }
+  .whatsapp-btn:hover { transform: scale(1.1); }
+  @keyframes pulse { 0%,100%{box-shadow:0 8px 25px rgba(37,211,102,0.5)} 50%{box-shadow:0 12px 35px rgba(37,211,102,0.8)} }
+
+  /* ── ANIMATIONS ── */
+  .fade-up { opacity: 0; transform: translateY(50px); transition: opacity 0.8s var(--ease-premium), transform 0.8s var(--ease-premium); }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .products-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 120px 28px 60px; text-align: center; }
+    .hero-eyebrow { justify-content: center; }
+    .hero-sub { margin: 22px auto 36px; }
+    .hero-img { display: none; }
+    .hero-ctas { justify-content: center; }
+    .story, .custom-orders { grid-template-columns: 1fr; padding: 80px 28px; gap: 40px; text-align: center; }
+    .story-img-wrap { display: none; }
+    .story-divider { justify-content: center; }
+    .products, .why-us, .testimonials, .cta-banner { padding: 80px 28px; }
+    .products-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .why-grid, .features-grid { grid-template-columns: 1fr 1fr; }
+    footer { padding: 60px 28px 30px; text-align: center; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-logo, .footer-col h4 { justify-content: center; }
+    footer p { margin: 0 auto; }
+    .footer-bottom { flex-direction: column; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background Orbs -->
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-orb orb-3"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <span class="logo-icon">🧁</span>
+    <div>
+      Zarvian
+      <span>Cravings</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#custom">Custom Cakes</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#" class="btn-order-nav">Order Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero js-hero-parallax" id="home">
+  <div class="hero-text fade-up js-parallax-layer" data-speed="0.05">
+    <div class="hero-eyebrow">Welcome to Zarvian Cravings</div>
+    <h1>
+      Luxury Bakes<br>
+      Crafted to Satisfy
+      <em>Every Craving ♡</em>
+    </h1>
+    <p class="hero-sub">Freshly baked cakes, pastries, and handcrafted desserts made with premium ingredients for every celebration.</p>
+    <div class="hero-ctas">
+      <a href="#" class="btn-primary">Order Now →</a>
+      <a href="#" class="btn-outline">Explore Menu</a>
+    </div>
+  </div>
+  <div class="hero-img fade-up js-parallax-layer" data-speed="-0.08">
+    <img src="chef.png" alt="Luxury Chef" class="chef-img">
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-mouse"></div>
+    Scroll Down
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="about">
+  <div class="story-img-wrap fade-up">
+    <div class="story-img-frame js-tilt">
+      <img src="story.jpeg" alt="Our story cake">
+    </div>
+    <div class="story-badge">
+      <span>🧁</span>
+      Made<br>with<br>Love
+    </div>
+  </div>
+  <div class="story-text fade-up">
+    <div class="eyebrow" style="color:var(--gold);font-size:0.72rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;margin-bottom:16px;">🧁 Our Story</div>
+    <h2>Where Sweetness<br>Meets <em>Art</em></h2>
+    <div class="story-divider">♡</div>
+    <p>At Zarvian Cravings, every dessert is handcrafted with <strong>passion, creativity,</strong> and the finest ingredients. We create memorable moments through irresistible flavors, making every bite a celebration in itself.</p>
+    <a href="#" class="btn-primary">Learn More About Us</a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="menu">
+  <div class="section-eyebrow">Signature Collection</div>
+  <h2>Our Most Loved Creations</h2>
+  <div class="heart-divider">♡</div>
+  <div class="products-grid fade-up">
+    <!-- Card 1 -->
+    <div class="product-card js-tilt">
+      <div class="product-img">
+        <img src="chococake.jpeg" alt="Chocolate Truffle Cake">
+      </div>
+      <div class="product-info">
+        <h3>Chocolate Truffle Cake</h3>
+        <div class="price">₹850</div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="product-card js-tilt">
+      <div class="product-img">
+        <img src="red.jpeg" alt="Red Velvet Delight">
+      </div>
+      <div class="product-info">
+        <h3>Red Velvet Delight</h3>
+        <div class="price">₹750</div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="product-card js-tilt">
+      <div class="product-img">
+        <img src="golden.jpeg" alt="Golden Croissant">
+      </div>
+      <div class="product-info">
+        <h3>Golden Croissant</h3>
+        <div class="price">₹120</div>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="product-card js-tilt">
+      <div class="product-img">
+        <img src="macron.jpeg" alt="Macaron Box">
+      </div>
+      <div class="product-info">
+        <h3>Macaron Box</h3>
+        <div class="price">₹650</div>
+      </div>
+    </div>
+    <!-- Card 5 -->
+    <div class="product-card js-tilt">
+      <div class="product-img">
+        <img src="cake.jpeg" alt="Custom Celebration Cake">
+      </div>
+      <div class="product-info">
+        <h3>Custom Celebration Cake</h3>
+        <div class="price">₹1,499</div>
+      </div>
+    </div>
+    <!-- Card 6 -->
+    <div class="product-card js-tilt">
+      <div class="product-img">
+        <img src="brownie.jpeg" alt="Brownie Bliss">
+      </div>
+      <div class="product-info">
+        <h3>Brownie Bliss</h3>
+        <div class="price">₹450</div>
+      </div>
+    </div>
+  </div>
+  <a href="#" class="btn-primary" style="margin-top: 20px;">View Full Menu</a>
+</section>
+
+<!-- CUSTOM ORDERS -->
+<section class="custom-orders" id="custom">
+  <div class="custom-img js-tilt fade-up">
+    <img src="custom cake.jpeg" alt="Custom cake">
+  </div>
+  <div class="custom-text fade-up">
+    <div class="eyebrow" style="color:var(--gold);font-size:0.72rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;margin-bottom:16px;">🧁 Custom Orders</div>
+    <h2>Made for Your<br><em>Special Moments ♡</em></h2>
+    <p>Birthdays, weddings, anniversaries, baby showers, and corporate events – we bake it all with love. Let us design an edible masterpiece tailored specifically to your theme.</p>
+    <a href="#" class="btn-primary">Book Custom Cake</a>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">✂️</div>
+        <span>Personalized<br>Designs</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🌿</div>
+        <span>Premium<br>Ingredients</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🚚</div>
+        <span>On-Time<br>Delivery</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💎</div>
+        <span>Hassle-Free<br>Experience</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-us">
+  <div class="section-eyebrow">Why Choose Us</div>
+  <h2>Baked with Passion, Served with Love</h2>
+  <div class="why-grid fade-up">
+    <div class="why-card">
+      <div class="why-icon">🏆</div>
+      <h3>Award-Winning Recipes</h3>
+      <p>Our signature recipes have been perfected over years of craft and creativity.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌿</div>
+      <h3>100% Natural Ingredients</h3>
+      <p>We source the finest, freshest ingredients for every single creation.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎨</div>
+      <h3>Custom Artistry</h3>
+      <p>Every cake is a canvas — we bring your vision to life with edible art.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💌</div>
+      <h3>Made with Love</h3>
+      <p>Each dessert is crafted with heart and care, making every bite unforgettable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="section-eyebrow">Reviews</div>
+  <h2>What Our Customers Say</h2>
+  <div class="reviews-grid fade-up">
+    <div class="review-card js-tilt">
+      <div class="stars">★★★★★</div>
+      <p>"The chocolate truffle cake was absolutely divine! Every bite melted in my mouth. Zarvian Cravings has truly set a new standard for luxury bakes."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">P</div>
+        <div class="reviewer-info">
+          <strong>Priya Sharma</strong>
+          <span>Chennai</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card js-tilt">
+      <div class="stars">★★★★★</div>
+      <p>"Ordered a custom wedding cake and it was beyond my expectations. Beautiful design, incredible taste, and delivered right on time!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">A</div>
+        <div class="reviewer-info">
+          <strong>Arjun Mehta</strong>
+          <span>Mumbai</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card js-tilt">
+      <div class="stars">★★★★★</div>
+      <p>"The macaron box was a gift for my friend's birthday and she absolutely loved it. So fresh, so colorful, so delicious. Will order again!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">S</div>
+        <div class="reviewer-info">
+          <strong>Sneha Patel</strong>
+          <span>Bangalore</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner fade-up">
+  <h2>Ready to Order Your Dream Cake?</h2>
+  <p>Let us craft something unforgettable for your next celebration.</p>
+  <a href="#" class="btn-white">Order Now →</a>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">
+        Zarvian
+        <span>Cravings</span>
+      </div>
+      <p>Freshly baked luxury cakes, pastries and handcrafted desserts made with love and the finest ingredients.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#custom">Custom Cakes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">Birthday Cakes</a></li>
+        <li><a href="#">Wedding Cakes</a></li>
+        <li><a href="#">Pastries</a></li>
+        <li><a href="#">Macarons</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">📍 Chennai, Tamil Nadu</a></li>
+        <li><a href="#">📞 +91 98765 43210</a></li>
+        <li><a href="#">✉️ hello@zarviancravings.com</a></li>
+        <li><a href="#">⏰ Mon–Sat: 9am – 8pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Zarvian Cravings. All rights reserved.</span>
+    <div class="social-links">
+      <a href="#" class="social-btn">FB</a>
+      <a href="#" class="social-btn">IG</a>
+      <a href="#" class="social-btn">YT</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/919876543210" class="whatsapp-btn" target="_blank">💬</a>
+
+<script>
+  // Scroll fade-in Animation Observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // 3D Hover Tilt Effect for Premium Feel
+  const tiltElements = document.querySelectorAll('.js-tilt');
+  tiltElements.forEach(el => {
+    el.addEventListener('mousemove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - rect.left; // x position within the element
+      const y = e.clientY - rect.top;  // y position within the element
+      
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      
+      // Calculate rotation (max 12 degrees)
+      const rotateX = ((y - centerY) / centerY) * -12; 
+      const rotateY = ((x - centerX) / centerX) * 12;
+
+      el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      
+      // Add a dynamic glare/shadow effect based on mouse
+      const shadowX = (x - centerX) / 5;
+      const shadowY = (y - centerY) / 5;
+      el.style.boxShadow = `${-shadowX}px ${-shadowY}px 30px rgba(184,134,11,0.2)`;
+    });
+
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+      el.style.boxShadow = `0 10px 30px rgba(0,0,0,0.06)`; // reset to default
+    });
+  });
+
+  // Hero Section Parallax Effect on Mouse Move
+  const heroSection = document.querySelector('.js-hero-parallax');
+  const parallaxLayers = document.querySelectorAll('.js-parallax-layer');
+
+  if(heroSection) {
+    heroSection.addEventListener('mousemove', (e) => {
+      const x = (window.innerWidth - e.pageX) / 2;
+      const y = (window.innerHeight - e.pageY) / 2;
+
+      parallaxLayers.forEach(layer => {
+        const speed = layer.getAttribute('data-speed');
+        const xOffset = x * speed;
+        const yOffset = y * speed;
+        layer.style.transform = `translate3d(${xOffset}px, ${yOffset}px, 0)`;
+      });
+    });
+
+    heroSection.addEventListener('mouseleave', () => {
+      parallaxLayers.forEach(layer => {
+        layer.style.transform = `translate3d(0px, 0px, 0)`;
+      });
+    });
+  }
+</script>
+</body>
+</html>
